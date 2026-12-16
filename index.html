@@ -1074,6 +1074,166 @@
         }
 
         /* =========================================
+           LAYAR AMPLOP DIGITAL / NOMOR REKENING
+           ========================================= */
+        .container-amplop {
+            height: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 36px 20px 60px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .judul-amplop {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(34px, 9vw, 44px);
+            color: #4A231D !important;
+            margin: 0 0 4px 0;
+            line-height: 1.1;
+            opacity: 0;
+        }
+
+        .subjudul-amplop {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #79513f !important;
+            max-width: 320px;
+            margin-bottom: 14px;
+            opacity: 0;
+        }
+
+        .list-rekening {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 345px;
+        }
+
+        .kartu-rekening {
+            background: linear-gradient(135deg, #FFFDF9 0%, #F8EFE0 100%) !important;
+            border: 1px solid #B8860B !important;
+            border-radius: 16px;
+            padding: 12px 15px;
+            text-align: left;
+            box-shadow: 0 6px 16px rgba(74, 35, 29, 0.12) !important;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .kartu-rekening::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--warna-terakota), var(--warna-emas-prada));
+        }
+
+        .header-bank {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .badge-bank {
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #FFFDF9 !important;
+            background-color: var(--warna-terakota-gelap) !important;
+            padding: 3px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--warna-emas-prada);
+        }
+
+        .badge-bank.bri {
+            background-color: #00529C !important;
+            border-color: #82B9EE;
+        }
+
+        .badge-bank.mandiri {
+            background-color: #003D79 !important;
+            border-color: #F3B229;
+        }
+
+        .chip-kartu {
+            width: 26px;
+            height: 18px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #E8C76B 0%, #B8860B 100%);
+            border: 1px solid rgba(92, 35, 24, 0.35);
+            opacity: 0.85;
+        }
+
+        .baris-nomor-rek {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .nomor-rekening {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: clamp(14px, 4vw, 16px);
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #4A231D !important;
+            user-select: all;
+        }
+
+        .btn-salin-rek {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #713e4e !important;
+            color: #ffffff !important;
+            border: 1px solid var(--warna-emas-prada);
+            border-radius: 16px;
+            padding: 5px 11px;
+            font-family: Georgia, serif;
+            font-size: 10.5px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.25s ease, transform 0.15s ease;
+        }
+
+        .btn-salin-rek:hover {
+            background-color: #59313e !important;
+            transform: scale(1.04);
+        }
+
+        .btn-salin-rek.tersalin {
+            background-color: #2E6F40 !important;
+            border-color: #A3D9B1;
+        }
+
+        .atas-nama-rek {
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 0.6px;
+            color: #8B6508 !important;
+            text-transform: uppercase;
+        }
+
+        .page-section.active .judul-amplop { animation: munculDariAtas 1.0s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards; }
+        .page-section.active .subjudul-amplop { animation: munculPerlahan 1.1s ease-out 0.4s forwards; }
+        .page-section.active .rek-1 { animation: munculBoxWaktu 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards; }
+        .page-section.active .rek-2 { animation: munculBoxWaktu 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.7s forwards; }
+        .page-section.active .rek-3 { animation: munculBoxWaktu 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.9s forwards; }
+
+        /* =========================================
            LIGHTBOX
            ========================================= */
         .lightbox-overlay {
@@ -1155,7 +1315,7 @@
             background-color: var(--warna-terakota-gelap) !important;
         }
 
-        /* LAYAR 7: DOA & UCAPAN */
+        /* LAYAR 8: DOA & UCAPAN */
         .container-ucapan {
             height: 100%;
             min-height: 100%;
@@ -1428,7 +1588,7 @@
             <div class="container-isi">
                 <div class="nama-mempelai-vertikal">
                     <span class="label-mempelai">Mempelai Pria</span>
-                    <div class="nama-pria">Elham Anasrulloh</div>
+                    <div class="nama-pria">Elham Anashrulloh</div>
                     <p class="keterangan-ortu">PUTRA DARI BAPAK AGUS SANTOSO & IBU SULASIYAM</p>
                     <span class="simbol-dan">&</span>
                     <span class="label-mempelai" style="margin-top: 6px;">Mempelai Wanita</span>
@@ -1634,10 +1794,64 @@
 
             <div class="ornamen-isi"></div>
             <button class="btn-nav btn-nav-prev" onclick="pindahLayar('sec-countdown')">&#10094;</button>
+            <button class="btn-nav btn-nav-next" onclick="pindahLayar('sec-amplop')">&#10095;</button>
+        </section>
+
+        <!-- LAYAR 8: AMPLOP DIGITAL / NOMOR REKENING -->
+        <section id="sec-amplop" class="page-section">
+            <div class="container-amplop">
+                <h2 class="judul-amplop">Amplop Digital</h2>
+                <p class="subjudul-amplop">
+                    Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui rekening berikut:
+                </p>
+
+                <div class="list-rekening">
+                    <!-- Rekening 1: BRI - Dwi Ratnasari -->
+                    <div class="kartu-rekening rek-1">
+                        <div class="header-bank">
+                            <span class="badge-bank bri">Bank BRI</span>
+                            <span class="chip-kartu"></span>
+                        </div>
+                        <div class="baris-nomor-rek">
+                            <span class="nomor-rekening">370901039337538</span>
+                            <button type="button" class="btn-salin-rek" onclick="salinRekening('370901039337538', this)">Salin</button>
+                        </div>
+                        <div class="atas-nama-rek">a.n. Dwi Ratnasari</div>
+                    </div>
+
+                    <!-- Rekening 2: Bank Mandiri - ELHAM ANASHRULLOH -->
+                    <div class="kartu-rekening rek-2">
+                        <div class="header-bank">
+                            <span class="badge-bank mandiri">Bank Mandiri</span>
+                            <span class="chip-kartu"></span>
+                        </div>
+                        <div class="baris-nomor-rek">
+                            <span class="nomor-rekening">1420028201373</span>
+                            <button type="button" class="btn-salin-rek" onclick="salinRekening('1420028201373', this)">Salin</button>
+                        </div>
+                        <div class="atas-nama-rek">a.n. ELHAM ANASHRULLOH</div>
+                    </div>
+
+                    <!-- Rekening 3: Bank Mandiri - DWI RATNA SARI TRISN -->
+                    <div class="kartu-rekening rek-3">
+                        <div class="header-bank">
+                            <span class="badge-bank mandiri">Bank Mandiri</span>
+                            <span class="chip-kartu"></span>
+                        </div>
+                        <div class="baris-nomor-rek">
+                            <span class="nomor-rekening">1420020944434</span>
+                            <button type="button" class="btn-salin-rek" onclick="salinRekening('1420020944434', this)">Salin</button>
+                        </div>
+                        <div class="atas-nama-rek">a.n. DWI RATNA SARI TRISN</div>
+                    </div>
+                </div>
+            </div>
+            <div class="ornamen-isi"></div>
+            <button class="btn-nav btn-nav-prev" onclick="pindahLayar('galeri')">&#10094;</button>
             <button class="btn-nav btn-nav-next" onclick="pindahLayar('sec-ucapan')">&#10095;</button>
         </section>
 
-        <!-- LAYAR 8: DOA & UCAPAN -->
+        <!-- LAYAR 9: DOA & UCAPAN -->
         <section id="sec-ucapan" class="page-section">
             <div class="container-ucapan">
                 <h2 class="judul-ucapan">Doa & Restu</h2>
@@ -1652,7 +1866,7 @@
                 </div>
             </div>
             <div class="ornamen-ucapan"></div>
-            <button class="btn-nav btn-nav-prev" onclick="pindahLayar('galeri')">&#10094;</button>
+            <button class="btn-nav btn-nav-prev" onclick="pindahLayar('sec-amplop')">&#10094;</button>
         </section>
 
         <!-- TOMBOL MUSIK MELAYANG -->
@@ -1734,6 +1948,40 @@
                 musicIcon.innerText = "🔇";
                 musicBtn.classList.remove("playing");
             }
+        }
+
+        /* =========================================
+           SALIN NOMOR REKENING (AMPLOP DIGITAL)
+           ========================================= */
+        function salinRekening(nomorRek, tombol) {
+            function tandaiTersalin() {
+                var teksAwal = tombol.innerText;
+                tombol.innerText = "✓ Tersalin";
+                tombol.classList.add("tersalin");
+                setTimeout(function() {
+                    tombol.innerText = teksAwal;
+                    tombol.classList.remove("tersalin");
+                }, 2000);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(nomorRek).then(tandaiTersalin).catch(function() {
+                    salinFallback(nomorRek, tandaiTersalin);
+                });
+            } else {
+                salinFallback(nomorRek, tandaiTersalin);
+            }
+        }
+
+        function salinFallback(teks, callback) {
+            var tempInput = document.createElement("input");
+            tempInput.value = teks;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            if (callback) callback();
         }
 
         /* =========================================
