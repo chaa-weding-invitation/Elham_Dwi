@@ -16,6 +16,11 @@
         :root {
             color-scheme: light only;
             supported-color-schemes: light;
+            --warna-terakota: #9E422E;
+            --warna-terakota-gelap: #5C2318;
+            --warna-emas-prada: #CFA032;
+            --warna-emas-muda: #E8C76B;
+            --warna-krem-kertas: #FBF6EE;
         }
 
         *, *::before, *::after {
@@ -553,276 +558,603 @@
             font-weight: bold;
             text-transform: uppercase;
         }
-/* =========================================
-   LAYAR GALERI MEMPELAI (KUBAH BERTALI)
-   ========================================= */
-:root {
-    --warna-terakota: #9E422E;      /* Merah bata candi pada foto */
-    --warna-terakota-gelap: #5C2318;
-    --warna-emas-prada: #CFA032;    /* Emas busana & jarik */
-    --warna-emas-muda: #E8C76B;
-    --warna-krem-kertas: #FBF6EE;
-}
 
-.container-galeri {
-    height: 100%;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 46px 20px 36px;
-    text-align: center;
-    position: relative;
-    z-index: 3;
-}
+        /* =========================================
+           LAYAR GALERI MEMPELAI (BUKU ALBUM 3D)
+           ========================================= */
+        .container-galeri {
+            height: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 36px 16px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
 
-.judul-galeri {
-    font-family: 'Alex Brush', cursive;
-    font-size: clamp(38px, 10vw, 52px);
-    color: var(--warna-terakota-gelap) !important;
-    margin: 0 0 4px;
-    line-height: 1.1;
-    opacity: 0;
-}
+        .judul-galeri {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(36px, 9.5vw, 48px);
+            color: var(--warna-terakota-gelap) !important;
+            margin: 0 0 2px;
+            line-height: 1.1;
+            opacity: 0;
+        }
 
-.subjudul-galeri {
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    color: var(--warna-terakota) !important;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 38px; /* Ruang ekstra untuk simpul tali di atas kubah */
-    opacity: 0;
-}
+        .subjudul-galeri {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            color: var(--warna-terakota) !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            opacity: 0;
+        }
 
-.bingkai-galeri-dua {
-    width: 100%;
-    max-width: 440px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(16px, 4.5vw, 24px);
-    align-items: center;
-}
+        /* Panggung Perspektif Buku Album */
+        .album-stage {
+            perspective: 1800px;
+            width: 100%;
+            max-width: 225px;
+            margin: 0 auto;
+            opacity: 0;
+            position: relative;
+        }
 
-/* Bingkai Kubah Utama (overflow visible agar tali simpul muncul di atas) */
-.bingkai-foto-elegan {
-    position: relative;
-    aspect-ratio: 3 / 4.25;
-    padding: 7px;
-    border-radius: 999px 999px 14px 14px;
-    border: 1.5px solid var(--warna-emas-prada);
-    background: linear-gradient(160deg, rgba(251, 246, 238, 0.85), rgba(235, 214, 178, 0.45));
-    box-shadow: 0 10px 24px rgba(92, 35, 24, 0.16);
-    overflow: visible;
-    cursor: pointer;
-    opacity: 0;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
+        .page-section.active .album-stage {
+            animation: munculPerlahan 0.9s ease-out 0.35s forwards;
+        }
 
-.bingkai-foto-elegan:hover,
-.bingkai-foto-elegan:active {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(92, 35, 24, 0.24);
-}
+        /* Kontainer Utama Buku Album */
+        .album-book {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4.15;
+            transform-style: preserve-3d;
+            border-radius: 6px 16px 16px 6px;
+            box-shadow:
+                0 16px 32px rgba(92, 35, 24, 0.26),
+                5px 5px 0 #e6d7be,
+                8px 8px 0 #d5c1a1,
+                10px 10px 15px rgba(0, 0, 0, 0.18);
+            background-color: var(--warna-krem-kertas);
+            transform: translate3d(0px, 0px, 0px) scale(1);
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            user-select: none;
+        }
 
-/* Garis dalam terakota & emas */
-.bingkai-foto-elegan::before {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    border-radius: 999px 999px 10px 10px;
-    border: 1px solid rgba(158, 66, 46, 0.45);
-    z-index: 3;
-    pointer-events: none;
-}
+        .album-book.no-transition,
+        .album-book.no-transition .album-cover,
+        .album-book.no-transition .album-leaf,
+        .album-book.no-transition .album-pages-wrapper {
+            transition: none !important;
+        }
 
-/* Posisi Tali & Simpul di Ujung Puncak Kubah */
-.tali-simpul-kubah {
-    position: absolute;
-    top: -34px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 78%;
-    max-width: 132px;
-    z-index: 5;
-    pointer-events: none;
-    filter: drop-shadow(0 2px 3px rgba(92, 35, 24, 0.22));
-    transform-origin: center bottom;
-    transition: transform 0.35s ease;
-}
+        .album-book.is-open {
+            transform: translate3d(74px, 0px, 0px) scale(0.82);
+        }
 
-.bingkai-foto-elegan:hover .tali-simpul-kubah {
-    transform: translateX(-50%) rotate(-2deg);
-}
+        @media (max-width: 400px) {
+            .album-stage {
+                max-width: 200px;
+            }
+            .album-book.is-open {
+                transform: translate3d(64px, 0px, 0px) scale(0.80);
+            }
+        }
 
-/* Gambar di dalam bingkai kubah */
-/* Gambar di dalam bingkai kubah langsung tampil halus tanpa jeda kosong */
-.bingkai-foto-elegan img {
-    position: absolute;
-    inset: 7px;
-    width: calc(100% - 14px);
-    height: calc(100% - 14px);
-    border-radius: 999px 999px 9px 9px;
-    object-fit: cover;
-    object-position: center top;
-    z-index: 2;
-    animation: galeriHalus 10s linear infinite;
-    animation-fill-mode: both;
-    will-change: opacity;
-}
+        /* Efek Punggung Jilid Buku di Sisi Kiri */
+        .album-spine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 14px;
+            background: linear-gradient(
+                90deg,
+                #471910 0%,
+                #7A2E1F 35%,
+                #5C2318 75%,
+                #3D160E 100%
+            );
+            border-radius: 6px 0 0 6px;
+            z-index: 45;
+            pointer-events: none;
+            box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35);
+            transform: translateZ(14px);
+        }
 
-/* Foto 1 tampil dari awal, Foto 2 menyusul halus di detik ke-5 */
-.bingkai-foto-elegan img {
-    position: absolute;
-    inset: 7px;
-    width: calc(100% - 14px);
-    height: calc(100% - 14px);
-    border-radius: 999px 999px 9px 9px;
-    object-fit: cover;
-    object-position: center top;
-    z-index: 2;
-    animation: galeriLoopMulus 10s ease-in-out infinite;
-    will-change: opacity;
-}
+        .album-spine::before,
+        .album-spine::after {
+            content: "";
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            height: 2px;
+            background: var(--warna-emas-prada);
+        }
+        .album-spine::before { top: 24px; }
+        .album-spine::after { bottom: 24px; }
 
-.bingkai-foto-elegan img:nth-of-type(1) {
-    animation-delay: 0s;
-}
+        /* Bagian Dalam Halaman Foto */
+        .album-pages-wrapper {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #FFFDF9 0%, #F5ECDC 100%);
+            border-radius: 6px 16px 16px 6px;
+            border: 1.5px solid var(--warna-emas-prada);
+            transform-style: preserve-3d;
+            z-index: 5;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+        }
 
-.bingkai-foto-elegan img:nth-of-type(2) {
-    animation-delay: -5s; /* Negatif agar langsung siap & sinkron sejak detik ke-0 */
-}
+        /* Saat sampul menutup, isi halaman memudar lembut sebelum tertindih sampul */
+        .album-book.is-closing .album-pages-wrapper {
+            opacity: 0;
+            transition: opacity 0.45s ease 0.25s;
+        }
 
-.bingkai-foto-elegan.kedua img:nth-of-type(1) {
-    animation-delay: 0s;
-}
+        .album-pages-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            left: 13px;
+            width: 20px;
+            background: linear-gradient(90deg, rgba(92, 35, 24, 0.16), transparent);
+            z-index: 30;
+            pointer-events: none;
+        }
 
-.bingkai-foto-elegan.kedua img:nth-of-type(2) {
-    animation-delay: -5s;
-}
+        /* Lembar Halaman Foto (Anti-Getar / Anti Z-Fighting) */
+        .album-leaf {
+            position: absolute;
+            top: 9px;
+            bottom: 9px;
+            right: 9px;
+            left: 13px;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.25, 1);
+            border-radius: 2px 12px 12px 2px;
+            cursor: pointer;
+            will-change: transform;
+        }
 
-/* Selalu ada 1 foto di opacity 1 saat foto lainnya fade out/in */
-@keyframes galeriLoopMulus {
-    0%   { opacity: 1; }
-    42%  { opacity: 1; }
-    52%  { opacity: 0; }
-    92%  { opacity: 0; }
-    100% { opacity: 1; }
-}
-.catatan-galeri {
-    margin-top: 28px;
-    font-size: 11.5px;
-    font-style: italic;
-    color: var(--warna-terakota-gelap) !important;
-    opacity: 0;
-}
+        /* Sisi Depan Lembar Foto */
+        .leaf-front {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(0deg) translateZ(0.5px);
+            background-color: #FFFDF9;
+            padding: 6px 6px 6px 9px;
+            border: 1px solid rgba(207, 160, 50, 0.75);
+            border-radius: 2px 12px 12px 2px;
+            overflow: hidden;
+        }
 
-/* Animasi Masuk Halaman */
-@keyframes munculDariAtas {
-    from { opacity: 0; transform: translateY(-16px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+        .leaf-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 2px 9px 9px 2px;
+            display: block;
+            transform: translateZ(0);
+        }
 
-@keyframes munculPerlahan {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+        /* Sisi Belakang Lembar Kertas */
+        .leaf-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(180deg) translateZ(0.5px);
+            background: linear-gradient(135deg, #FBF6EE 0%, #EFE2CC 100%);
+            border: 1px solid rgba(207, 160, 50, 0.65);
+            border-radius: 12px 2px 2px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
 
-.page-section.active .judul-galeri {
-    animation: munculDariAtas 0.9s cubic-bezier(.25, 1, .5, 1) 0.15s forwards;
-}
-.page-section.active .subjudul-galeri {
-    animation: munculPerlahan 1s ease-out 0.35s forwards;
-}
-.page-section.active .bingkai-foto-elegan {
-    animation: munculPerlahan 1.1s ease-out 0.55s forwards;
-}
-.page-section.active .catatan-galeri {
-    animation: munculPerlahan 1s ease-out 0.8s forwards;
-}
+        .leaf-back-ornament {
+            width: 82%;
+            height: 86%;
+            border: 1px dashed rgba(207, 160, 50, 0.65);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--warna-terakota);
+            font-family: 'Alex Brush', cursive;
+            font-size: 22px;
+            opacity: 0.65;
+        }
 
-/* =========================================
-   LIGHTBOX
-   ========================================= */
-.lightbox-overlay {
-    display: flex;
-    visibility: hidden;
-    opacity: 0;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(42, 16, 12, 0.88);
-    backdrop-filter: blur(4px);
-    z-index: 200;
-    justify-content: center;
-    align-items: center;
-    padding: 24px;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
+        /* Halaman yang sudah dibalik ke sisi kiri */
+        .album-leaf.flipped {
+            transform: rotateY(-174deg);
+            pointer-events: none;
+        }
 
-.lightbox-overlay.aktif {
-    visibility: visible;
-    opacity: 1;
-}
+        /* Halaman aktif di sisi kanan */
+        .album-leaf.current {
+            transform: rotateY(0deg);
+        }
 
-.lightbox-box {
-    position: relative;
-    background-color: var(--warna-krem-kertas) !important;
-    border: 1.5px solid var(--warna-emas-prada) !important;
-    border-radius: 16px;
-    padding: 12px;
-    max-width: 420px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    transform: scale(0.92);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
+        /* Nomor Halaman & Ikon Perbesar di Sudut Bawah Halaman */
+        .leaf-badge {
+            position: absolute;
+            bottom: 11px;
+            left: 14px;
+            background: rgba(92, 35, 24, 0.78);
+            color: #FFFDF9;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 3px 9px;
+            border-radius: 12px;
+            border: 1px solid var(--warna-emas-muda);
+            z-index: 6;
+            pointer-events: none;
+        }
 
-.lightbox-overlay.aktif .lightbox-box {
-    transform: scale(1);
-}
+        .btn-zoom-foto {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 253, 249, 0.92);
+            border: 1px solid var(--warna-emas-prada);
+            color: var(--warna-terakota-gelap);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 8;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
 
-.lightbox-box img {
-    width: 100%;
-    max-height: 72vh;
-    object-fit: contain;
-    border-radius: 10px;
-    display: block;
-    background-color: #f4ece0;
-}
+        .btn-zoom-foto:hover {
+            transform: scale(1.1);
+        }
 
-.lightbox-caption {
-    margin-top: 12px;
-    margin-bottom: 4px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--warna-terakota-gelap) !important;
-}
+        /* SAMPUL DEPAN ALBUM (COVER BUKU) */
+        .album-cover {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            left: 12px;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transform: translateZ(6px) rotateY(0deg);
+            transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.25, 1);
+            z-index: 40;
+            cursor: pointer;
+            border-radius: 2px 16px 16px 2px;
+            will-change: transform;
+        }
 
-.btn-tutup-lightbox {
-    position: absolute;
-    top: -14px;
-    right: -14px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid var(--warna-emas-prada) !important;
-    background-color: var(--warna-terakota) !important;
-    color: #FFFDF9 !important;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease, background-color 0.2s ease;
-}
+        .album-cover-front {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(0deg) translateZ(1px);
+            background: radial-gradient(circle at 55% 40%, #8A3423 0%, #5C2318 75%, #42170F 100%);
+            border: 2px solid var(--warna-emas-prada);
+            border-radius: 2px 16px 16px 2px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--warna-emas-muda);
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+        }
 
-.btn-tutup-lightbox:hover {
-    transform: scale(1.1);
-    background-color: var(--warna-terakota-gelap) !important;
-}
+        .cover-gold-frame {
+            width: 100%;
+            height: 100%;
+            border: 1.5px solid var(--warna-emas-prada);
+            border-radius: 2px 11px 11px 2px;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .cover-gold-frame::before {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border: 1px dashed rgba(232, 199, 107, 0.55);
+            border-radius: 2px 8px 8px 2px;
+            pointer-events: none;
+        }
+
+        .cover-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--warna-emas-prada);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Alex Brush', cursive;
+            font-size: 17px;
+            color: var(--warna-emas-muda);
+            margin-bottom: 8px;
+            background: rgba(207, 160, 50, 0.12);
+        }
+
+        .cover-subtitle {
+            font-size: 8px;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--warna-emas-muda);
+            margin-bottom: 4px;
+        }
+
+        .cover-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 30px;
+            color: #FFF6DC;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            line-height: 1.1;
+            margin: 4px 0 8px;
+        }
+
+        .cover-date {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--warna-emas-muda);
+            border-top: 1px solid rgba(207, 160, 50, 0.6);
+            border-bottom: 1px solid rgba(207, 160, 50, 0.6);
+            padding: 3px 8px;
+            margin-bottom: 12px;
+        }
+
+        .cover-tap-hint {
+            font-size: 9px;
+            font-style: italic;
+            color: #FFFDF9;
+            background: rgba(207, 160, 50, 0.25);
+            border: 1px solid rgba(232, 199, 107, 0.6);
+            padding: 4px 10px;
+            border-radius: 20px;
+            animation: pulseHint 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        /* Sisi Dalam Sampul */
+        .album-cover-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: rotateY(180deg) translateZ(1px);
+            background: linear-gradient(135deg, #F5ECDC 0%, #E8D9BE 100%);
+            border: 2px solid var(--warna-emas-prada);
+            border-radius: 16px 2px 2px 16px;
+        }
+
+        /* Status Sampul Terbuka */
+        .album-book.is-open .album-cover {
+            transform: translateZ(6px) rotateY(-176deg);
+            pointer-events: none;
+        }
+
+        /* Kontrol Navigasi Halaman Album */
+        .album-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .album-controls.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .album-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-album-nav {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #FFFDF9 !important;
+            border: 1px solid var(--warna-emas-prada) !important;
+            color: var(--warna-terakota-gelap) !important;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(92, 35, 24, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .btn-album-nav:hover {
+            background-color: var(--warna-terakota) !important;
+            color: #FFFDF9 !important;
+        }
+
+        /* Tombol Kembali ke Sampul Album */
+        .btn-tutup-sampul {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background-color: #FFFDF9 !important;
+            border: 1px solid var(--warna-emas-prada) !important;
+            color: var(--warna-terakota-gelap) !important;
+            font-family: Georgia, serif;
+            font-size: 10px;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(92, 35, 24, 0.14);
+            transition: all 0.2s ease;
+        }
+
+        .btn-tutup-sampul:hover {
+            background-color: var(--warna-terakota-gelap) !important;
+            color: #FFFDF9 !important;
+        }
+
+        .album-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .album-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: rgba(158, 66, 46, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .album-dot.active {
+            width: 18px;
+            border-radius: 6px;
+            background-color: var(--warna-terakota);
+        }
+
+        .catatan-galeri {
+            margin-top: 8px;
+            font-size: 11px;
+            font-style: italic;
+            color: var(--warna-terakota-gelap) !important;
+            opacity: 0;
+        }
+
+        .page-section.active .judul-galeri {
+            animation: munculDariAtas 0.9s cubic-bezier(.25, 1, .5, 1) 0.15s forwards;
+        }
+        .page-section.active .subjudul-galeri {
+            animation: munculPerlahan 1s ease-out 0.35s forwards;
+        }
+        .page-section.active .catatan-galeri {
+            animation: munculPerlahan 1s ease-out 0.7s forwards;
+        }
+
+        /* =========================================
+           LIGHTBOX
+           ========================================= */
+        .lightbox-overlay {
+            display: flex;
+            visibility: hidden;
+            opacity: 0;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(42, 16, 12, 0.88);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .lightbox-overlay.aktif {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox-box {
+            position: relative;
+            background-color: var(--warna-krem-kertas) !important;
+            border: 1.5px solid var(--warna-emas-prada) !important;
+            border-radius: 16px;
+            padding: 12px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lightbox-overlay.aktif .lightbox-box {
+            transform: scale(1);
+        }
+
+        .lightbox-box img {
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+            background-color: #f4ece0;
+        }
+
+        .lightbox-caption {
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--warna-terakota-gelap) !important;
+        }
+
+        .btn-tutup-lightbox {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid var(--warna-emas-prada) !important;
+            background-color: var(--warna-terakota) !important;
+            color: #FFFDF9 !important;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-tutup-lightbox:hover {
+            transform: scale(1.1);
+            background-color: var(--warna-terakota-gelap) !important;
+        }
+
         /* LAYAR 7: DOA & UCAPAN */
         .container-ucapan {
             height: 100%;
@@ -963,9 +1295,9 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            z-index: 10;
-            width: 38px;
-            height: 38px;
+            z-index: 50;
+            width: 36px;
+            height: 36px;
             background-color: #FFFDF9 !important;
             border: 1px solid #B8860B !important;
             border-radius: 50%;
@@ -974,14 +1306,14 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
             transition: transform 0.3s ease, background-color 0.3s ease;
         }
 
         .btn-nav:hover { background-color: #713e4e !important; color: #ffffff !important; transform: translateY(-50%) scale(1.1); }
-        .btn-nav-prev { left: 10px; }
-        .btn-nav-next { right: 10px; }
+        .btn-nav-prev { left: 8px; }
+        .btn-nav-next { right: 8px; }
 
         .btn-music {
             position: absolute;
@@ -1203,73 +1535,107 @@
             <button class="btn-nav btn-nav-next" onclick="pindahLayar('sec-countdown')">&#10095;</button>
         </section>
 
-       <section class="page-section" id="galeri">
-    <div class="container-galeri">
-        <h2 class="judul-galeri">Galeri Mempelai</h2>
-        <p class="subjudul-galeri">Momen Bahagia Kami</p>
+        <!-- LAYAR 7: GALERI MEMPELAI (BUKU ALBUM 3D) -->
+        <section class="page-section" id="galeri">
+            <div class="container-galeri">
+                <h2 class="judul-galeri">Galeri Mempelai</h2>
+                <p class="subjudul-galeri">Momen Bahagia Kami</p>
 
-        <div class="bingkai-galeri-dua">
-            <!-- Bingkai Kiri -->
-            <div class="bingkai-foto-elegan" onclick="bukaLightbox(this)">
-                <!-- Tali & Simpul di Ujung Kubah -->
-                <span class="tali-simpul-kubah" aria-hidden="true">
-                    <svg viewBox="0 0 120 75" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Loop / telinga simpul atas -->
-                        <path d="M52 34C42 22 44 7 56 7C61 7 63 14 60 28" stroke="#A84A36" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M68 34C78 22 76 7 64 7C59 7 57 14 60 28" stroke="#C69224" stroke-width="2.6" stroke-linecap="round"/>
-                        <!-- Lingkaran tali melingkari puncak kubah -->
-                        <path d="M10 64C16 37 38 25 60 25C82 25 104 37 110 64" stroke="#A84A36" stroke-width="2.8" stroke-linecap="round"/>
-                        <path d="M15 67C21 42 40 30 60 30C80 30 99 42 105 67" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 3"/>
-                        <!-- Ikatan tengah -->
-                        <rect x="54" y="25" width="12" height="11" rx="4" fill="#A84A36" stroke="#D4AF37" stroke-width="1.4"/>
-                        <!-- Ujung tali & rumbai -->
-                        <path d="M56 36C51 47 45 55 41 61" stroke="#A84A36" stroke-width="2.4" stroke-linecap="round"/>
-                        <path d="M64 36C69 47 75 55 79 61" stroke="#C69224" stroke-width="2.4" stroke-linecap="round"/>
-                        <line x1="39" y1="61" x2="36" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="41.5" y1="62" x2="40" y2="71" stroke="#A84A36" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="44" y1="61" x2="44.5" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="76" y1="61" x2="75.5" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="78.5" y1="62" x2="80" y2="71" stroke="#C69224" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="81" y1="61" x2="84" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
-                </span>
+                <!-- Panggung Buku Album 3D -->
+                <div class="album-stage">
+                    <div id="album-book" class="album-book">
+                        <!-- Punggung Jilid Kiri -->
+                        <div class="album-spine"></div>
 
-                <img src="https://lh3.googleusercontent.com/d/1bCTS1CtoJ7yRmmHbEbkC5Dv2bY_cNKMA" class="foto-awal">
-                <img src="https://lh3.googleusercontent.com/d/12rrMELBh1f-pLSA0LzyeAMn8je03b5Gb">
+                        <!-- Isi Lembaran Halaman Foto (4 Foto Dua Sisi) -->
+                        <div class="album-pages-wrapper">
+                            <!-- Halaman 1 -->
+                            <div class="album-leaf" style="z-index: 14;" onclick="halamanBerikutnya()">
+                                <div class="leaf-front">
+                                    <img src="https://lh3.googleusercontent.com/d/1bCTS1CtoJ7yRmmHbEbkC5Dv2bY_cNKMA" alt="Elham & Dwi - Momen 1">
+                                    <span class="leaf-badge">1 / 4</span>
+                                    <button type="button" class="btn-zoom-foto" onclick="event.stopPropagation(); bukaLightbox('https://lh3.googleusercontent.com/d/1bCTS1CtoJ7yRmmHbEbkC5Dv2bY_cNKMA', 'Elham & Dwi — Momen 1')" title="Perbesar Foto">&#128269;</button>
+                                </div>
+                                <div class="leaf-back">
+                                    <div class="leaf-back-ornament">Elham &amp; Dwi</div>
+                                </div>
+                            </div>
+
+                            <!-- Halaman 2 -->
+                            <div class="album-leaf" style="z-index: 13;" onclick="halamanBerikutnya()">
+                                <div class="leaf-front">
+                                    <img src="https://lh3.googleusercontent.com/d/12rrMELBh1f-pLSA0LzyeAMn8je03b5Gb" alt="Elham & Dwi - Momen 2">
+                                    <span class="leaf-badge">2 / 4</span>
+                                    <button type="button" class="btn-zoom-foto" onclick="event.stopPropagation(); bukaLightbox('https://lh3.googleusercontent.com/d/12rrMELBh1f-pLSA0LzyeAMn8je03b5Gb', 'Elham & Dwi — Momen 2')" title="Perbesar Foto">&#128269;</button>
+                                </div>
+                                <div class="leaf-back">
+                                    <div class="leaf-back-ornament">Elham &amp; Dwi</div>
+                                </div>
+                            </div>
+
+                            <!-- Halaman 3 -->
+                            <div class="album-leaf" style="z-index: 12;" onclick="halamanBerikutnya()">
+                                <div class="leaf-front">
+                                    <img src="https://lh3.googleusercontent.com/d/1c4cxz_FxWm27KdtztmK9kVmnow4w55Ga" alt="Elham & Dwi - Momen 3">
+                                    <span class="leaf-badge">3 / 4</span>
+                                    <button type="button" class="btn-zoom-foto" onclick="event.stopPropagation(); bukaLightbox('https://lh3.googleusercontent.com/d/1c4cxz_FxWm27KdtztmK9kVmnow4w55Ga', 'Elham & Dwi — Momen 3')" title="Perbesar Foto">&#128269;</button>
+                                </div>
+                                <div class="leaf-back">
+                                    <div class="leaf-back-ornament">Elham &amp; Dwi</div>
+                                </div>
+                            </div>
+
+                            <!-- Halaman 4 -->
+                            <div class="album-leaf" style="z-index: 11;" onclick="halamanBerikutnya()">
+                                <div class="leaf-front">
+                                    <img src="https://lh3.googleusercontent.com/d/1Nv63FyEc_4Hns16vtQ5jidyCTDR3XJgv" alt="Elham & Dwi - Momen 4">
+                                    <span class="leaf-badge">4 / 4</span>
+                                    <button type="button" class="btn-zoom-foto" onclick="event.stopPropagation(); bukaLightbox('https://lh3.googleusercontent.com/d/1Nv63FyEc_4Hns16vtQ5jidyCTDR3XJgv', 'Elham & Dwi — Momen 4')" title="Perbesar Foto">&#128269;</button>
+                                </div>
+                                <div class="leaf-back">
+                                    <div class="leaf-back-ornament">Elham &amp; Dwi</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sampul Depan Album (Tertutup Awalnya) -->
+                        <div class="album-cover" onclick="bukaAlbumManual()">
+                            <div class="album-cover-front">
+                                <div class="cover-gold-frame">
+                                    <div class="cover-emblem">E &amp; D</div>
+                                    <div class="cover-subtitle">Wedding Album</div>
+                                    <div class="cover-title">Elham &amp; Dwi</div>
+                                    <div class="cover-date">25 . 12 . 2026</div>
+                                    <div class="cover-tap-hint">Ketuk untuk membuka album</div>
+                                </div>
+                            </div>
+                            <div class="album-cover-back"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Halaman Buku & Opsi Tutup Sampul -->
+                <div id="album-controls" class="album-controls">
+                    <div class="album-controls-row">
+                        <button type="button" class="btn-album-nav" onclick="halamanSebelumnya()" title="Halaman Sebelumnya">&#10094;</button>
+                        <div class="album-dots">
+                            <span class="album-dot active" onclick="lompatKeHalaman(0)"></span>
+                            <span class="album-dot" onclick="lompatKeHalaman(1)"></span>
+                            <span class="album-dot" onclick="lompatKeHalaman(2)"></span>
+                            <span class="album-dot" onclick="lompatKeHalaman(3)"></span>
+                        </div>
+                        <button type="button" class="btn-album-nav" onclick="halamanBerikutnya()" title="Halaman Berikutnya">&#10095;</button>
+                    </div>
+                    <button type="button" class="btn-tutup-sampul" onclick="tutupSampulAlbum()">&#128213; Tutup Sampul</button>
+                </div>
+
+                <p class="catatan-galeri">"Ketuk foto untuk membalik halaman album"</p>
             </div>
 
-            <!-- Bingkai Kanan -->
-            <div class="bingkai-foto-elegan kedua" onclick="bukaLightbox(this)">
-                <!-- Tali & Simpul di Ujung Kubah -->
-                <span class="tali-simpul-kubah" aria-hidden="true">
-                    <svg viewBox="0 0 120 75" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M52 34C42 22 44 7 56 7C61 7 63 14 60 28" stroke="#A84A36" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M68 34C78 22 76 7 64 7C59 7 57 14 60 28" stroke="#C69224" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M10 64C16 37 38 25 60 25C82 25 104 37 110 64" stroke="#A84A36" stroke-width="2.8" stroke-linecap="round"/>
-                        <path d="M15 67C21 42 40 30 60 30C80 30 99 42 105 67" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 3"/>
-                        <rect x="54" y="25" width="12" height="11" rx="4" fill="#A84A36" stroke="#D4AF37" stroke-width="1.4"/>
-                        <path d="M56 36C51 47 45 55 41 61" stroke="#A84A36" stroke-width="2.4" stroke-linecap="round"/>
-                        <path d="M64 36C69 47 75 55 79 61" stroke="#C69224" stroke-width="2.4" stroke-linecap="round"/>
-                        <line x1="39" y1="61" x2="36" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="41.5" y1="62" x2="40" y2="71" stroke="#A84A36" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="44" y1="61" x2="44.5" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="76" y1="61" x2="75.5" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="78.5" y1="62" x2="80" y2="71" stroke="#C69224" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="81" y1="61" x2="84" y2="69" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
-                </span>
-
-                <img src="https://lh3.googleusercontent.com/d/1c4cxz_FxWm27KdtztmK9kVmnow4w55Ga" class="foto-awal">
-                <img src="https://lh3.googleusercontent.com/d/1Nv63FyEc_4Hns16vtQ5jidyCTDR3XJgv">
-            </div>
-        </div>
-
-        <p class="catatan-galeri">"Setiap momen berharga adalah saksi perjalanan cinta kami"</p>
-    </div>
             <div class="ornamen-isi"></div>
             <button class="btn-nav btn-nav-prev" onclick="pindahLayar('sec-countdown')">&#10094;</button>
             <button class="btn-nav btn-nav-next" onclick="pindahLayar('sec-ucapan')">&#10095;</button>
-</section>
+        </section>
 
         <!-- LAYAR 8: DOA & UCAPAN -->
         <section id="sec-ucapan" class="page-section">
@@ -1295,13 +1661,21 @@
         </button>
     </div>
 
+    <!-- MODAL LIGHTBOX FOTO -->
+    <div id="lightbox-galeri" class="lightbox-overlay" onclick="tutupLightbox(event)">
+        <div class="lightbox-box">
+            <button type="button" class="btn-tutup-lightbox" onclick="tutupLightbox()" title="Tutup">&times;</button>
+            <img id="lightbox-gambar" src="" alt="Foto Mempelai">
+            <div id="lightbox-caption" class="lightbox-caption">Elham &amp; Dwi</div>
+        </div>
+    </div>
+
     <!-- ELEMEN AUDIO -->
     <audio id="bg-music" loop preload="auto">
         <source src="https://raw.githubusercontent.com/chaa-weding-invitation/musik-undangan/main/lagu.mp3" type="audio/mpeg">
     </audio>
 
     <script>
-        // GANTI DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT MILIKMU
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVfa81GbFIaamUfUyxxn_ciWD_UVLNZARWHiN8PyKkn1gnC94QMymakg29PD-FRL9P/exec";
 
         // 1. MENANGKAP NAMA TAMU DARI URL (?to=NamaTamu)
@@ -1323,6 +1697,12 @@
             sections.forEach(function(sec) { sec.classList.remove('active'); });
             var targetSec = document.getElementById(idLayarTujuan);
             if (targetSec) {
+                if (idLayarTujuan === 'galeri') {
+                    mulaiSesiAlbum();
+                } else {
+                    hentikanSesiAlbum();
+                }
+
                 targetSec.classList.add('active');
                 var wrapper = document.querySelector('.main-wrapper');
                 if (wrapper) wrapper.scrollTop = 0;
@@ -1356,6 +1736,217 @@
             }
         }
 
+        /* =========================================
+           LOGIKA BUKU ALBUM 3D & PAGE FLIP (ANTI-GETAR)
+           ========================================= */
+        var albumTerbuka = false;
+        var halamanAktif = 0; // 0 sampai 3 (4 foto)
+        var timerBukaOtomatis = null;
+        var intervalBalikOtomatis = null;
+        var timerTutupReset = null;
+        var timerZIndex = [];
+
+        function bersihkanTimerZIndex() {
+            while (timerZIndex.length > 0) {
+                clearTimeout(timerZIndex.pop());
+            }
+        }
+
+        function mulaiSesiAlbum() {
+            hentikanSesiAlbum();
+            bersihkanTimerZIndex();
+            albumTerbuka = false;
+            halamanAktif = 0;
+
+            var book = document.getElementById("album-book");
+            var controls = document.getElementById("album-controls");
+
+            if (book) {
+                book.classList.add("no-transition");
+                book.classList.remove("is-open", "is-closing");
+            }
+            if (controls) controls.classList.remove("visible");
+
+            perbaruiTampilanHalaman(true);
+
+            if (book) {
+                void book.offsetWidth;
+                book.classList.remove("no-transition");
+            }
+
+            // Otomatis buka sampul setelah 2.2 detik saat pertama masuk layar galeri
+            timerBukaOtomatis = setTimeout(function() {
+                bukaSampulAlbum();
+            }, 2200);
+        }
+
+        function hentikanSesiAlbum() {
+            if (timerBukaOtomatis) {
+                clearTimeout(timerBukaOtomatis);
+                timerBukaOtomatis = null;
+            }
+            if (intervalBalikOtomatis) {
+                clearInterval(intervalBalikOtomatis);
+                intervalBalikOtomatis = null;
+            }
+            if (timerTutupReset) {
+                clearTimeout(timerTutupReset);
+                timerTutupReset = null;
+            }
+            bersihkanTimerZIndex();
+        }
+
+        function bukaAlbumManual() {
+            if (!albumTerbuka) {
+                if (timerBukaOtomatis) {
+                    clearTimeout(timerBukaOtomatis);
+                    timerBukaOtomatis = null;
+                }
+                if (timerTutupReset) {
+                    clearTimeout(timerTutupReset);
+                    timerTutupReset = null;
+                }
+                bukaSampulAlbum();
+            }
+        }
+
+        function bukaSampulAlbum() {
+            if (albumTerbuka) return;
+            albumTerbuka = true;
+
+            var book = document.getElementById("album-book");
+            var controls = document.getElementById("album-controls");
+            if (book) {
+                book.classList.remove("is-closing");
+                book.classList.add("is-open");
+            }
+            if (controls) controls.classList.add("visible");
+
+            mulaiAutoFlip();
+        }
+
+        function tutupSampulAlbum() {
+            if (!albumTerbuka) return;
+            hentikanSesiAlbum();
+            albumTerbuka = false;
+
+            var book = document.getElementById("album-book");
+            var controls = document.getElementById("album-controls");
+
+            if (controls) controls.classList.remove("visible");
+            if (book) {
+                book.classList.add("is-closing");
+                book.classList.remove("is-open");
+            }
+
+            // Lipat balik semua lembaran ke kanan secara halus beriringan dengan sampul menutup
+            halamanAktif = 0;
+            perbaruiTampilanHalaman(false);
+
+            // Setelah sampul benar-benar tertutup rapat, bersihkan status transisi
+            timerTutupReset = setTimeout(function() {
+                if (book) {
+                    book.classList.add("no-transition");
+                    book.classList.remove("is-closing");
+                    perbaruiTampilanHalaman(true);
+                    void book.offsetWidth;
+                    book.classList.remove("no-transition");
+                }
+            }, 1250);
+        }
+
+        function mulaiAutoFlip() {
+            if (intervalBalikOtomatis) clearInterval(intervalBalikOtomatis);
+            intervalBalikOtomatis = setInterval(function() {
+                var leaves = document.querySelectorAll(".album-leaf");
+                if (halamanAktif < leaves.length - 1) {
+                    halamanAktif++;
+                } else {
+                    halamanAktif = 0;
+                }
+                perbaruiTampilanHalaman(false);
+            }, 4500);
+        }
+
+        function halamanBerikutnya() {
+            if (!albumTerbuka) {
+                bukaAlbumManual();
+                return;
+            }
+            var leaves = document.querySelectorAll(".album-leaf");
+            halamanAktif = (halamanAktif + 1) % leaves.length;
+            perbaruiTampilanHalaman(false);
+            mulaiAutoFlip();
+        }
+
+        function halamanSebelumnya() {
+            if (!albumTerbuka) {
+                bukaAlbumManual();
+                return;
+            }
+            var leaves = document.querySelectorAll(".album-leaf");
+            halamanAktif = (halamanAktif - 1 + leaves.length) % leaves.length;
+            perbaruiTampilanHalaman(false);
+            mulaiAutoFlip();
+        }
+
+        function lompatKeHalaman(index) {
+            if (!albumTerbuka) bukaAlbumManual();
+            halamanAktif = index;
+            perbaruiTampilanHalaman(false);
+            mulaiAutoFlip();
+        }
+
+        function perbaruiTampilanHalaman(langsung) {
+            var leaves = document.querySelectorAll(".album-leaf");
+            var dots = document.querySelectorAll(".album-dot");
+            var total = leaves.length;
+
+            bersihkanTimerZIndex();
+
+            leaves.forEach(function(leaf, idx) {
+                var sudahTerbalik = leaf.classList.contains("flipped");
+
+                if (idx < halamanAktif) {
+                    if (!sudahTerbalik && !langsung) {
+                        leaf.style.zIndex = 28 - idx;
+                        var t = setTimeout(function() {
+                            leaf.style.zIndex = 10 + idx;
+                        }, 480);
+                        timerZIndex.push(t);
+                    } else {
+                        leaf.style.zIndex = 10 + idx;
+                    }
+                    leaf.classList.add("flipped");
+                    leaf.classList.remove("current");
+                } else if (idx === halamanAktif) {
+                    leaf.style.zIndex = 20 + total;
+                    leaf.classList.remove("flipped");
+                    leaf.classList.add("current");
+                } else {
+                    if (sudahTerbalik && !langsung) {
+                        leaf.style.zIndex = 25 - idx;
+                        var t2 = setTimeout(function() {
+                            leaf.style.zIndex = 10 + (total - idx);
+                        }, 480);
+                        timerZIndex.push(t2);
+                    } else {
+                        leaf.style.zIndex = 10 + (total - idx);
+                    }
+                    leaf.classList.remove("flipped");
+                    leaf.classList.remove("current");
+                }
+            });
+
+            dots.forEach(function(dot, idx) {
+                if (idx === halamanAktif) {
+                    dot.classList.add("active");
+                } else {
+                    dot.classList.remove("active");
+                }
+            });
+        }
+
         // LIGHTBOX GALERI MEMPELAI
         function bukaLightbox(urlFoto, keterangan) {
             var overlay = document.getElementById("lightbox-galeri");
@@ -1363,7 +1954,7 @@
             var caption = document.getElementById("lightbox-caption");
             if (!overlay || !gambar) return;
             gambar.src = urlFoto;
-            caption.textContent = keterangan || "Sando & Nanda";
+            caption.textContent = keterangan || "Elham & Dwi";
             overlay.classList.add("aktif");
         }
 
@@ -1375,30 +1966,30 @@
             if (gambar) gambar.src = "";
         }
 
-// COUNTDOWN 26 DESEMBER 2026 08:00:00
-var targetDate = new Date(2026, 11, 26, 8, 0, 0).getTime();
-function updateCountdown() {
-    var now = new Date().getTime();
-    var distance = targetDate - now;
-    if (distance > 0) {
-        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        // COUNTDOWN 26 DESEMBER 2026 08:00:00
+        var targetDate = new Date(2026, 11, 26, 8, 0, 0).getTime();
+        function updateCountdown() {
+            var now = new Date().getTime();
+            var distance = targetDate - now;
+            if (distance > 0) {
+                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.getElementById("cd-hari").innerText = days < 10 ? "0" + days : days;
-        document.getElementById("cd-jam").innerText = hours < 10 ? "0" + hours : hours;
-        document.getElementById("cd-menit").innerText = minutes < 10 ? "0" + minutes : minutes;
-        document.getElementById("cd-detik").innerText = seconds < 10 ? "0" + seconds : seconds;
-    } else {
-        document.getElementById("cd-hari").innerText = "00";
-        document.getElementById("cd-jam").innerText = "00";
-        document.getElementById("cd-menit").innerText = "00";
-        document.getElementById("cd-detik").innerText = "00";
-    }
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
+                document.getElementById("cd-hari").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("cd-jam").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("cd-menit").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("cd-detik").innerText = seconds < 10 ? "0" + seconds : seconds;
+            } else {
+                document.getElementById("cd-hari").innerText = "00";
+                document.getElementById("cd-jam").innerText = "00";
+                document.getElementById("cd-menit").innerText = "00";
+                document.getElementById("cd-detik").innerText = "00";
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
         // DOA & UCAPAN VIA FETCH KE GOOGLE APPS SCRIPT
         function renderDaftarUcapan(dataUcapan) {
